@@ -1,0 +1,1 @@
+package com.example.restaurantmanager.BENZARROUK_ILYAS.adapters; public class OrderAdapter extends SimpleCursorAdapter { public OrderAdapter(android.database.Cursor c,String t,String s,OnClick l){super(c,t,s,l);} }

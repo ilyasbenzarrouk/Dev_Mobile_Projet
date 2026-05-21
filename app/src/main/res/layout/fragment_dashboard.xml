@@ -1,0 +1,53 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/background" android:fillViewport="true">
+    <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="28dp" app:cardElevation="4dp">
+            <LinearLayout android:orientation="vertical" android:padding="20dp" android:background="@drawable/hero_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@+id/welcome" android:text="Bienvenue 👋" android:textColor="@color/white" android:textStyle="bold" android:textSize="27sp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/todayResume" android:text="Vue rapide de votre restaurant" android:textColor="#FFF3E8" android:textSize="14sp" android:layout_marginTop="6dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/pulse" android:text="Service en cours" android:textColor="@color/white" android:textStyle="bold" android:background="@drawable/hero_overlay_bg" android:padding="12dp" android:layout_marginTop="14dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/advice" android:text="Conseil opérationnel" android:textColor="#FFF8F0" android:textSize="13sp" android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="8dp" android:paddingBottom="4dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/checklist" android:text="Checklist" android:textColor="@color/white" android:textSize="13sp" android:background="@drawable/hero_overlay_bg" android:padding="12dp" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <LinearLayout android:orientation="horizontal" android:layout_marginTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/quickOrder" style="@style/AppButton" android:text="+ Commande" android:layout_width="0dp" android:layout_weight="1" android:layout_height="50dp" />
+                    <Space android:layout_width="10dp" android:layout_height="1dp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/quickDish" style="@style/AppOutlinedButton" android:text="+ Plat" android:textColor="@color/white" app:strokeColor="@color/white" android:layout_width="0dp" android:layout_weight="1" android:layout_height="50dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <GridLayout android:id="@+id/statsGrid" android:columnCount="2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+        <androidx.cardview.widget.CardView android:id="@+id/assistantCard" android:foreground="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:cardCornerRadius="24dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/white">
+            <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:text="🤖" android:textSize="24sp" android:gravity="center" android:background="@drawable/avatar_circle" android:layout_width="52dp" android:layout_height="52dp" />
+                <LinearLayout android:orientation="vertical" android:layout_marginStart="12dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
+                    <TextView android:text="Assistant manager" android:textStyle="bold" android:textSize="17sp" android:textColor="@color/text_primary" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                    <TextView android:id="@+id/nextAction" android:text="Action recommandée" android:textColor="@color/text_secondary" android:textSize="14sp" android:layout_marginTop="3dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardCornerRadius="26dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/white">
+            <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:text="Routine conseillée" android:textStyle="bold" android:textSize="18sp" android:textColor="@color/text_primary" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/smartBrief" android:text="Résumé intelligent" android:textColor="@color/text_secondary" android:textSize="14sp" android:lineSpacingExtra="4dp" android:layout_marginTop="6dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <LinearLayout android:orientation="horizontal" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:id="@+id/workflowOrders" android:text="1. Commandes" android:gravity="center" android:textStyle="bold" android:textColor="@color/primary" android:background="@drawable/chip_bg" android:padding="12dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+                    <Space android:layout_width="8dp" android:layout_height="1dp" />
+                    <TextView android:id="@+id/workflowTables" android:text="2. Tables" android:gravity="center" android:textStyle="bold" android:textColor="@color/primary" android:background="@drawable/chip_bg" android:padding="12dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+                    <Space android:layout_width="8dp" android:layout_height="1dp" />
+                    <TextView android:id="@+id/workflowCash" android:text="3. Encaissement" android:gravity="center" android:textStyle="bold" android:textColor="@color/primary" android:background="@drawable/chip_bg" android:padding="12dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <TextView android:text="Actions rapides" android:textStyle="bold" android:textSize="20sp" android:textColor="@color/text_primary" android:layout_marginTop="18dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <LinearLayout android:orientation="horizontal" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:id="@+id/actionTables" android:text="🪑 Tables" android:gravity="center" android:textColor="@color/primary" android:textStyle="bold" android:background="@drawable/card_bg" android:padding="14dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+            <Space android:layout_width="8dp" android:layout_height="1dp" />
+            <TextView android:id="@+id/actionReservations" android:text="📅 Réservations" android:gravity="center" android:textColor="@color/primary" android:textStyle="bold" android:background="@drawable/card_bg" android:padding="14dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+            <Space android:layout_width="8dp" android:layout_height="1dp" />
+            <TextView android:id="@+id/actionStats" android:text="📊 Stats" android:gravity="center" android:textColor="@color/primary" android:textStyle="bold" android:background="@drawable/card_bg" android:padding="14dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <TextView android:text="Dernières commandes" android:textStyle="bold" android:textSize="20sp" android:textColor="@color/text_primary" android:layout_marginTop="20dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/emptyOrders" android:text="Aucune commande pour le moment." android:textColor="@color/text_secondary" android:visibility="gone" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" android:layout_marginTop="6dp" />
+    </LinearLayout>
+</ScrollView>

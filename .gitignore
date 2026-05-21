@@ -1,0 +1,126 @@
+# ===============================
+# Android / Gradle
+# ===============================
+.gradle/
+build/
+*/build/
+app/build/
+
+# Fichiers locaux Android Studio
+local.properties
+*.iml
+.idea/
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/dictionaries/
+.idea/shelf/
+
+# Garder seulement les fichiers utiles si besoin
+!.idea/codeStyles/
+!.idea/runConfigurations/
+
+# Caches / fichiers générés
+captures/
+.externalNativeBuild/
+.cxx/
+out/
+generated/
+
+# ===============================
+# APK / AAB générés
+# ===============================
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# ===============================
+# Sécurité Android
+# ===============================
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+
+# Fichiers de signature
+keystore.properties
+signing.properties
+release.properties
+
+# ===============================
+# Secrets / variables sensibles
+# ===============================
+.env
+.env.*
+!.env.example
+
+secrets.properties
+secret.properties
+config.properties
+credentials.json
+google-services.json
+
+# Si tu utilises Firebase, Supabase, API Keys, etc.
+*secret*
+*secrets*
+*credential*
+*credentials*
+*token*
+*apikey*
+*api-key*
+
+# ===============================
+# Backend FastAPI / Python
+# ===============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+venv/
+.venv/
+env/
+ENV/
+
+pip-wheel-metadata/
+*.egg-info/
+dist/
+site/
+
+# Logs backend
+*.log
+logs/
+
+# Bases de données locales
+*.db
+*.sqlite
+*.sqlite3
+
+# ===============================
+# OS / éditeurs
+# ===============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.vscode/
+*.swp
+*.swo
+
+# ===============================
+# Fichiers temporaires
+# ===============================
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+
+
+# ===============================
+# Divers
+# ===============================
+sources.txt

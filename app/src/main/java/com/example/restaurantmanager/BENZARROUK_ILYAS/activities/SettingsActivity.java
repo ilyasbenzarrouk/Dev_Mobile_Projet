@@ -1,0 +1,1 @@
+package com.example.restaurantmanager.BENZARROUK_ILYAS.activities; public class SettingsActivity extends android.app.Activity { public void onCreate(android.os.Bundle b){super.onCreate(b); android.widget.TextView t=new android.widget.TextView(this); t.setText("Paramètres Restaurant Manager"); t.setPadding(30,30,30,30); setContentView(t);} }

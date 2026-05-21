@@ -1,0 +1,37 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <queries>
+        <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+        <intent><action android:name="android.media.action.VIDEO_CAPTURE" /></intent>
+        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
+    </queries>
+    <application android:allowBackup="true" android:usesCleartextTraffic="true" android:icon="@drawable/ic_launcher_foreground" android:label="Restaurant Manager" android:roundIcon="@drawable/ic_launcher_foreground" android:supportsRtl="true" android:theme="@style/Theme.RestaurantManager">
+        <activity android:name=".activities.MediaToolsActivity" />
+        <activity android:name=".activities.LocationActivity" />
+        <activity android:name=".activities.ChatbotActivity" />
+        <activity android:name=".activities.SettingsActivity" />
+        <activity android:name=".activities.PaymentActivity" />
+        <activity android:name=".activities.EditEmployeeActivity" />
+        <activity android:name=".activities.EditClientActivity" />
+        <activity android:name=".activities.AddReservationActivity" />
+        <activity android:name=".activities.ReservationDetailsActivity" />
+        <activity android:name=".activities.OrderDetailsActivity" />
+        <activity android:name=".activities.AddOrderActivity" />
+        <activity android:name=".activities.AddTableActivity" />
+        <activity android:name=".activities.DishDetailsActivity" />
+        <activity android:name=".activities.AddDishActivity" />
+        <activity android:name=".activities.MainActivity" />
+        <activity android:name=".activities.RegisterActivity" />
+        <activity android:name=".activities.LoginActivity" />
+        <activity android:name=".activities.SplashActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,1 @@
+package com.example.restaurantmanager.BENZARROUK_ILYAS.adapters; public class ClientAdapter extends SimpleCursorAdapter { public ClientAdapter(android.database.Cursor c,String t,String s,OnClick l){super(c,t,s,l);} }

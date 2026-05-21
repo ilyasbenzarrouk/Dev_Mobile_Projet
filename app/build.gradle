@@ -1,0 +1,80 @@
+plugins {
+    id 'com.android.application'
+}
+
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+
+def esc = { value -> value == null ? '' : value.replace('\\', '\\\\').replace('\"', '\\"') }
+def supabaseUrl = esc(localProps.getProperty('SUPABASE_URL', ''))
+def supabaseAnonKey = esc(localProps.getProperty('SUPABASE_ANON_KEY', ''))
+def fastApiBaseUrl = esc(localProps.getProperty('FASTAPI_BASE_URL', 'http://10.0.2.2:8000'))
+
+android {
+    namespace 'com.example.restaurantmanager.BENZARROUK_ILYAS'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.example.restaurantmanager.BENZARROUK_ILYAS'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+
+        buildConfigField 'String', 'SUPABASE_URL', '"' + supabaseUrl + '"'
+        buildConfigField 'String', 'SUPABASE_ANON_KEY', '"' + supabaseAnonKey + '"'
+        buildConfigField 'String', 'FASTAPI_BASE_URL', '"' + fastApiBaseUrl + '"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.core:core:1.15.0'
+}
+
+
+tasks.register('startFastApiSilent') {
+    group = 'restaurant manager'
+    description = 'Starts the bundled FastAPI backend silently for local Android Studio runs.'
+    doLast {
+        def backendDir = new File(rootProject.projectDir, 'backend')
+        if (!backendDir.exists()) return
+        try {
+            if (org.gradle.internal.os.OperatingSystem.current().isWindows()) {
+                exec {
+                    workingDir rootProject.projectDir
+                    commandLine 'cmd', '/c', 'if exist backend/start_fastapi_hidden.vbs wscript //B //Nologo backend/start_fastapi_hidden.vbs'
+                    ignoreExitValue true
+                }
+            } else {
+                exec {
+                    workingDir rootProject.projectDir
+                    commandLine 'bash', '-lc', './backend/start_fastapi_silent.sh'
+                    ignoreExitValue true
+                }
+            }
+        } catch (Exception ignored) {
+            // The Android app must still build even if Python/FastAPI is not installed on the computer.
+        }
+    }
+}
+
+tasks.matching { it.name == 'preBuild' }.configureEach {
+    dependsOn 'startFastApiSilent'
+}

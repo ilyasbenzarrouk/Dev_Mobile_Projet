@@ -1,0 +1,25 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/background" android:fillViewport="true">
+    <LinearLayout android:orientation="vertical" android:padding="18dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="28dp" app:cardElevation="4dp">
+            <LinearLayout android:orientation="vertical" android:background="@drawable/hero_bg" android:padding="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@+id/title" android:text="Formulaire" android:textStyle="bold" android:textSize="28sp" android:textColor="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/formHint" android:text="Remplissez les champs puis enregistrez. Les données sont sauvegardées localement." android:textColor="#FFF3E8" android:textSize="14sp" android:lineSpacingExtra="3dp" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:text="✓ Validation simple  •  ✓ Base locale  •  ✓ Retour automatique" android:textColor="@color/white" android:textStyle="bold" android:background="@drawable/hero_overlay_bg" android:padding="10dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <androidx.cardview.widget.CardView android:layout_marginTop="16dp" app:cardCornerRadius="26dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:text="Informations principales" android:textStyle="bold" android:textSize="18sp" android:textColor="@color/text_primary" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:text="Les champs marqués par * sont recommandés pour une gestion fiable." android:textSize="13sp" android:textColor="@color/text_secondary" android:layout_marginTop="3dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <EditText android:id="@+id/field1" android:hint="Champ 1" android:singleLine="true" android:background="@drawable/input_bg" android:padding="14dp" android:layout_marginTop="14dp" android:layout_width="match_parent" android:layout_height="54dp" />
+                <EditText android:id="@+id/field2" android:hint="Champ 2" android:singleLine="true" android:background="@drawable/input_bg" android:padding="14dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="54dp" />
+                <EditText android:id="@+id/field3" android:hint="Champ 3" android:singleLine="true" android:background="@drawable/input_bg" android:padding="14dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="54dp" />
+                <EditText android:id="@+id/field4" android:hint="Champ 4" android:singleLine="true" android:background="@drawable/input_bg" android:padding="14dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="54dp" />
+                <TextView android:text="Conseil : utilisez des statuts cohérents pour améliorer les filtres et statistiques." android:textColor="@color/text_secondary" android:textSize="13sp" android:background="@drawable/metric_bg" android:padding="12dp" android:layout_marginTop="14dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <LinearLayout android:orientation="horizontal" android:layout_marginTop="18dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/save" style="@style/AppButton" android:text="Enregistrer" android:layout_width="0dp" android:layout_weight="1" android:layout_height="56dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+</ScrollView>

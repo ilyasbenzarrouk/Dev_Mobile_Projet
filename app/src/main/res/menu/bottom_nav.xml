@@ -1,0 +1,7 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_dashboard" android:title="Accueil" android:icon="@android:drawable/ic_menu_view" />
+    <item android:id="@+id/nav_menu" android:title="Menu" android:icon="@android:drawable/ic_menu_sort_by_size" />
+    <item android:id="@+id/nav_orders" android:title="Commandes" android:icon="@android:drawable/ic_menu_agenda" />
+    <item android:id="@+id/nav_tables" android:title="Tables" android:icon="@android:drawable/ic_menu_upload" />
+    <item android:id="@+id/nav_more" android:title="Plus" android:icon="@android:drawable/ic_menu_more" />
+</menu>
